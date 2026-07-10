@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cart / Sale</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<style>
+/* ============================
+   Basic Reset & Layout
+============================ */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f6f8;
+}
+
+header {
+    background: #2c3e50;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    font-size: 22px;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+header nav a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #ecf0f1;
+}
+
+.action-btns {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.btn.buy {
+    background: #27ae60;
+    color: white;
+}
+
+.btn.buy:hover {
+    background: #219150;
+}
+
+.btn.delete {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn.delete:hover {
+    background: #c0392b;
+}
+
+.total {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: right;
+}
+
+p {
+    text-align: center;
+    font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">📚 BookStore</div>
+    <nav>
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'books' %}">Books</a>
+        <a href="{% url 'cart' %}">Cart ({{ cart_books|length }})</a>
+        <a href="{% url 'orders' %}">Orders</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>🛒 Cart / Sale</h1>
+
+    {% if cart_books %}
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Book</th>
+            <th>Author</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+
+        {% for book in cart_books %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>৳ {{ book.price }}</td>
+            <td>
+                <div class="action-btns">
+                    <a href="{% url 'buy_now' book.id %}">
+                        <button class="btn buy">Buy Now</button>
+                    </a>
+                    <a href="{% url 'remove_from_cart' book.id %}">
+                        <button class="btn delete">Remove</button>
+                    </a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="total">
+        Total Amount: ৳ {{ total_price }}
+    </div>
+
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

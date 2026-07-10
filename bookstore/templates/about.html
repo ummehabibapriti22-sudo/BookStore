@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Book Store Manager</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header>
+    <div class="logo">📚 BookStore Manager</div>
+    <nav>
+      <a href="{% url 'index' %}">Home</a>
+      <a href="{% url 'about' %}" class="active">About</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </nav>
+  </header>
+
+  <section class="about">
+    <h1>About Us</h1>
+    <p>BookStore Manager is a web-based system that helps small and medium bookstores manage their inventory, track sales, and improve business operations. Our goal is to make book management simple, fast, and efficient.</p>
+    <p>Whether you own a local shop or an online store, BookStore Manager keeps everything organized.</p>
+  </section>
+
+  <footer>
+    <p>© 2025 BookStore Manager. All rights reserved.</p>
+  </footer>
+</body>
+</html>

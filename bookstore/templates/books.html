@@ -1,0 +1,213 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Books</title>
+  <link rel="stylesheet" href="{% static 'css/books.css' %}">
+</head>
+<body>
+
+<header>
+  <div class="logo">📚 BookStore</div>
+  <nav>
+    <a href="{% url 'index' %}">Home</a>
+    <a href="{% url 'books' %}" class="active">Books</a>
+    <a href="{% url 'cart' %}">Cart</a>
+    <a href="{% url 'logout' %}">Logout</a>
+  </nav>
+</header>
+
+<section class="books-section">
+  <h1>Books Collection</h1>
+  <div class="books-grid">
+
+    <div class="book-card">
+      <img src="{% static 'images/book1.jpg' %}" alt="অবল তাবল">
+      <h3>অবল তাবল</h3>
+      <p>লেখক: সুকুমার রায়</p>
+      <p>ক্যাটাগরি: ছড়া</p>
+      <p>মূল্য: ৳250</p>
+      <form method="POST" action="{% url 'add_to_cart' 1 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book2.jpg' %}" alt="আজ হিমুর বিয়ে">
+      <h3>আজ হিমুর বিয়ে</h3>
+      <p>লেখক: হুমায়ূন আহমেদ</p>
+      <p>ক্যাটাগরি: উপন্যাস</p>
+      <p>মূল্য: ৳300</p>
+      <form method="POST" action="{% url 'add_to_cart' 2 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book3.jpg' %}" alt="চিলেকোঠার সেপাই">
+      <h3>চিলেকোঠার সেপাই</h3>
+      <p>লেখক: আখতারুজ্জামান ইলিয়াস</p>
+      <p>ক্যাটাগরি: আত্মজীবনী</p>
+      <p>মূল্য: ৳280</p>
+      <form method="POST" action="{% url 'add_to_cart' 3 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book4.jpg' %}" alt="দেশে বিদেশে">
+      <h3>দেশে বিদেশে</h3>
+      <p>লেখক: সৈয়দ মুজতবা আলী</p>
+      <p>ক্যাটাগরি: ভ্রমণ কাহিনি</p>
+      <p>মূল্য: ৳320</p>
+      <form method="POST" action="{% url 'add_to_cart' 4 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book5.jpg' %}" alt="ধ্বংস পাহাড়">
+      <h3>ধ্বংস পাহাড়</h3>
+      <p>লেখক: কাজী আনোয়ার হোসেন</p>
+      <p>ক্যাটাগরি: রোমাঞ্চ</p>
+      <p>মূল্য: ৳350</p>
+      <form method="POST" action="{% url 'add_to_cart' 5 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book6.jpg' %}" alt="একাত্তরের দিনগুলি">
+      <h3>একাত্তরের দিনগুলি</h3>
+      <p>লেখক: জাহানারা ইমাম</p>
+      <p>ক্যাটাগরি: স্মৃতিকথা</p>
+      <p>মূল্য: ৳300</p>
+      <form method="POST" action="{% url 'add_to_cart' 6 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book7.jpg' %}" alt="হাঙর নদী গ্রেনেড">
+      <h3>হাঙর নদী গ্রেনেড</h3>
+      <p>লেখক: সেলিনা হোসেন</p>
+      <p>ক্যাটাগরি: উপন্যাস</p>
+      <p>মূল্য: ৳280</p>
+      <form method="POST" action="{% url 'add_to_cart' 7 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book8.jpg' %}" alt="ঝামেলা">
+      <h3>ঝামেলা</h3>
+      <p>লেখক: হুমায়ূন আহমেদ</p>
+      <p>ক্যাটাগরি: উপন্যাস</p>
+      <p>মূল্য: ৳260</p>
+      <form method="POST" action="{% url 'add_to_cart' 8 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book9.jpg' %}" alt="কোথাও কেউ নেই">
+      <h3>কোথাও কেউ নেই</h3>
+      <p>লেখক: হুমায়ূন আহমেদ</p>
+      <p>ক্যাটাগরি: উপন্যাস</p>
+      <p>মূল্য: ৳300</p>
+      <form method="POST" action="{% url 'add_to_cart' 9 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book10.jpg' %}" alt="কৃতদাসের হাসি">
+      <h3>কৃতদাসের হাসি</h3>
+      <p>লেখক: শওকত ওসমান</p>
+      <p>ক্যাটাগরি: উপন্যাস</p>
+      <p>মূল্য: ৳270</p>
+      <form method="POST" action="{% url 'add_to_cart' 10 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book11.jpg' %}" alt="লজ্জা">
+      <h3>লজ্জা</h3>
+      <p>লেখক: তসলিমা নাসরিন</p>
+      <p>ক্যাটাগরি: উপন্যাস</p>
+      <p>মূল্য: ৳320</p>
+      <form method="POST" action="{% url 'add_to_cart' 11 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book12.jpg' %}" alt="মা">
+      <h3>মা</h3>
+      <p>লেখক: আনিসুল হক</p>
+      <p>ক্যাটাগরি: উপন্যাস</p>
+      <p>মূল্য: ৳300</p>
+      <form method="POST" action="{% url 'add_to_cart' 12 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book13.jpg' %}" alt="মহাকাশে মোহতাশ">
+      <h3>মহাকাশে মোহতাশ</h3>
+      <p>লেখক: মুহাম্মদ জাফর ইকবাল</p>
+      <p>ক্যাটাগরি: বিজ্ঞান কল্পকাহিনি</p>
+      <p>মূল্য: ৳350</p>
+      <form method="POST" action="{% url 'add_to_cart' 13 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book14.jpg' %}" alt="নন্দিত নরকে">
+      <h3>নন্দিত নরকে</h3>
+      <p>লেখক: হুমায়ূন আহমেদ</p>
+      <p>ক্যাটাগরি: উপন্যাস</p>
+      <p>মূল্য: ৳280</p>
+      <form method="POST" action="{% url 'add_to_cart' 14 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book15.jpg' %}" alt="অন্ধকারের একশো বছর">
+      <h3>অন্ধকারের একশো বছর</h3>
+      <p>লেখক: সেলিনা হোসেন</p>
+      <p>ক্যাটাগরি: ঐতিহাসিক উপন্যাস</p>
+      <p>মূল্য: ৳400</p>
+      <form method="POST" action="{% url 'add_to_cart' 15 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book16.jpg' %}" alt="প্রজেক্ট নেবুলা">
+      <h3>প্রজেক্ট নেবুলা</h3>
+      <p>লেখক: মুহাম্মদ জাফর ইকবাল</p>
+      <p>ক্যাটাগরি: বিজ্ঞান কল্পকাহিনি</p>
+      <p>মূল্য: ৳380</p>
+      <form method="POST" action="{% url 'add_to_cart' 16 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book17.jpg' %}" alt="রূপসী বাংলা">
+      <h3>রূপসী বাংলা</h3>
+      <p>লেখক: জীবনানন্দ দাশ</p>
+      <p>ক্যাটাগরি: কবিতা</p>
+      <p>মূল্য: ৳260</p>
+      <form method="POST" action="{% url 'add_to_cart' 17 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book18.jpg' %}" alt="শনখনীল কারাগার">
+      <h3>শনখনীল কারাগার</h3>
+      <p>লেখক: হুমায়ূন আহমেদ</p>
+      <p>ক্যাটাগরি: উপন্যাস</p>
+      <p>মূল্য: ৳300</p>
+      <form method="POST" action="{% url 'add_to_cart' 18 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book19.jpg' %}" alt="শ্রাবণ মেঘের দিন">
+      <h3>শ্রাবণ মেঘের দিন</h3>
+      <p>লেখক: হুমায়ূন আহমেদ</p>
+      <p>ক্যাটাগরি: উপন্যাস</p>
+      <p>মূল্য: ৳290</p>
+      <form method="POST" action="{% url 'add_to_cart' 19 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+    <div class="book-card">
+      <img src="{% static 'images/book20.jpg' %}" alt="টেনিদা সমগ্র">
+      <h3>টেনিদা সমগ্র</h3>
+      <p>লেখক: নারায়ণ গঙ্গোপাধ্যায়</p>
+      <p>ক্যাটাগরি: অ্যাডভেঞ্চার</p>
+      <p>মূল্য: ৳450</p>
+      <form method="POST" action="{% url 'add_to_cart' 20 %}">{% csrf_token %}<button type="submit" class="add-btn">Add to Cart 🛒</button></form>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 BookStore Manager</p>
+</footer>
+
+</body>
+</html>

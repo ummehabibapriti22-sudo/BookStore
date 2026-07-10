@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Book Store Manager</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="dashboard-page">
+
+  <div class="sidebar">
+    <h2>Book Store</h2>
+    <a href="{% url 'index' %}" class="active">Home</a>
+    <a href="{% url 'books' %}">Books</a>
+    <a href="{% url 'cart' %}">Sale</a>
+    <a href="{% url 'orders' %}">Orders</a>
+    <a href="{% url 'about' %}">About</a>
+    <a href="{% url 'contact' %}">Contact</a>
+  </div>
+
+  <div class="main-content">
+
+    <div class="topbar">
+      <h1>Home Overview</h1>
+      <div class="user">
+        <img src="https://i.pravatar.cc/100?u={{ request.user.username }}" alt="User">
+        <span>{{ request.user.username }}</span>
+        <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Total Books</h3>
+        <p>1,240</p>
+      </div>
+      <div class="card">
+        <h3>Total Customers</h3>
+        <p>860</p>
+      </div>
+      <div class="card">
+        <h3>Sales Today</h3>
+        <p>125</p>
+      </div>
+      <div class="card">
+        <h3>Revenue</h3>
+        <p>$3,540</p>
+      </div>
+    </div>
+
+    <div class="table-section">
+      <h2>Recent Sales</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Invoice ID</th>
+            <th>Book Name</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#001</td>
+            <td>The Silent Patient</td>
+            <td>Jinat Naeemah</td>
+            <td>2025-11-01</td>
+            <td>$25</td>
+          </tr>
+          <tr>
+            <td>#002</td>
+            <td>Atomic Habits</td>
+            <td>Umme Habiba Priti</td>
+            <td>2025-11-01</td>
+            <td>$18</td>
+          </tr>
+          <tr>
+            <td>#003</td>
+            <td>Rich Dad Poor Dad</td>
+            <td>Zayan Islam</td>
+            <td>2025-11-02</td>
+            <td>$30</td>
+          </tr>
+          <tr>
+            <td>#004</td>
+            <td>The Psychology of Money</td>
+            <td>Zain Islam</td>
+            <td>2025-11-02</td>
+            <td>$22</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</body>
+</html>
